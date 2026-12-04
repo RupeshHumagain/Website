@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: 0 0% 98%;
+  --foreground: 0 10% 10%;
+  --border: 0 15% 88%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 10% 10%;
+  --primary: 0 72% 48%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 0 15% 95%;
+  --secondary-foreground: 0 10% 10%;
+  --muted: 0 15% 95%;
+  --muted-foreground: 0 5% 45%;
+  --accent: 0 15% 95%;
+  --accent-foreground: 0 10% 10%;
+  --radius: 7px;
+}
+
+.dark {
+  --background: 0 10% 6%;
+  --foreground: 0 10% 95%;
+  --border: 0 10% 18%;
+  --card: 0 10% 10%;
+  --card-foreground: 0 10% 95%;
+  --primary: 0 72% 55%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 0 10% 16%;
+  --secondary-foreground: 0 10% 95%;
+  --muted: 0 10% 16%;
+  --muted-foreground: 0 5% 58%;
+  --accent: 0 10% 16%;
+  --accent-foreground: 0 10% 95%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --font-display: "Playpen Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Playpen Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    font-family: var(--font-sans);
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  body {
+    margin: 0;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body.printing-cv * {
+    visibility: hidden;
+  }
+
+  body.printing-cv .cv-print-sheet,
+  body.printing-cv .cv-print-sheet * {
+    visibility: visible;
+  }
+
+  body.printing-cv .cv-print-sheet {
+    position: fixed;
+    inset: 0;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 0;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body.printing-cv .cv-print-hide {
+    display: none !important;
+  }
+}
